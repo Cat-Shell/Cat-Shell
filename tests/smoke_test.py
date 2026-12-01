@@ -22,6 +22,7 @@ def main() -> int:
             check=True,
         )
 
+        outputs = {}
         for flag in ("--help", "-h"):
             result = subprocess.run(
                 [str(exe), flag],
@@ -32,10 +33,15 @@ def main() -> int:
                 check=True,
                 timeout=10,
             )
+            outputs[flag] = result.stdout
             for expected in ("help", "version", "kitty feed", "echo [text]", "mkdir [name]"):
                 if expected not in result.stdout:
                     print(f"{flag}: missing {expected!r} in help output", file=sys.stderr)
                     return 1
+
+        if outputs["--help"] != outputs["-h"]:
+            print("--help and -h printed different output", file=sys.stderr)
+            return 1
 
     print("smoke test passed")
     return 0
