@@ -60,6 +60,7 @@ mingw32-make
 - Commands are case-sensitive, so type them exactly as shown above.
 - Press `Ctrl+C` to interrupt the current command without leaving the shell.
 - Use `history` to recall what you have already tried.
+- `echo` expands environment variables (`$HOME`, `$USER`) and `$$` to the shell PID; unknown variables expand to an empty string.
 
 ---
 
