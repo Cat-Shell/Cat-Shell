@@ -224,12 +224,15 @@ void cmd_pet(const string& argument) {
 ( O.O )
  > ^ <
 )" << "\n";
-    } else {  // ! если ничего не ввел или (пофиксить) -> после аргумента пробел
+    } else if (argument.empty()) {
         cout << R"(
  /\_/\
 ( o.o )
  > ^ <
 )" << "\n";
+    } else {
+        cout << "Cat-Shell: котик не знает такую эмоцию\n";
+        cout << "Доступно: sleep, happy, fright\n";
     }
 }
 
