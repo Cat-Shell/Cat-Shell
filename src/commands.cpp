@@ -664,23 +664,6 @@ void cmd_touch(const string& argument) {
     cout << "Котик создал файл " << argument << endl;
 }
 
-// наверное, не нужная функция, ибо нсколько помню, оно нигде не используется
-void print_highlighted_command(
-    const std::string& command,
-    const std::string& argument
-) {
-
-    cout << Color::command << command << Color::reset;
-
-    if (!argument.empty()) {
-        cout << " "
-            << Color::argument << argument << Color::reset;
-    }
-
-    cout << "\n";
-
-}
-
 // свой ввод команты и аргумента с подсветкой синтаксиса
 // я попросил ии сделать комментарии в этой функции
 void redraw_input(
