@@ -62,7 +62,7 @@ void cmd_meow();
 void cmd_echo(const std::string& argument);
 void cmd_cat(const std::string& argument);
 void cmd_time();
-void cmd_help();
+void cmd_help(bool animated = true);
 void cmd_version();
 void cmd_touch(const std::string& argument);
 

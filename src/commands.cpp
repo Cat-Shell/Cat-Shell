@@ -558,8 +558,10 @@ void cmd_time() {
 }
 
 // и так ясно
-void cmd_help() {
-    wait_dots("Котик торопится достать листок с подсказками");
+void cmd_help(bool animated) {
+    if (animated) {
+        wait_dots("Котик торопится достать листок с подсказками");
+    }
     cout << R"(
 Доступные команды:
 [Прочее]: 
