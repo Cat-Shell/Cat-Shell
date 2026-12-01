@@ -475,8 +475,19 @@ string expand_all_variables(string input) {
             continue;
         }
 
-        // Выделяем имя переменной (идем вперед, пока идут буквы, цифры или подчеркивание)
+        // имя переменной не может начинаться с цифры
         size_t start = i + 1;
+        if (start >= input.length()) {
+            i++;
+            continue;
+        }
+        const unsigned char first = static_cast<unsigned char>(input[start]);
+        if (!std::isalpha(first) && input[start] != '_') {
+            i++;
+            continue;
+        }
+
+        // Выделяем имя переменной (идем вперед, пока идут буквы, цифры или подчеркивание)
         size_t len = 0;
         while (start + len < input.length() &&
                (std::isalnum(static_cast<unsigned char>(input[start + len])) || input[start + len] == '_')) {
