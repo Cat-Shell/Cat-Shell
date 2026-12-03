@@ -564,6 +564,10 @@ void cmd_cat(const string& argument) {
         cout << line << "\n";
     }
     file.close();
+
+    if (file.bad()) {
+        cout << "Cat-Shell: котик не смог дочитать файл \"" << argument << "\"\n";
+    }
 }
 
 // ! Выводит текущую дату и время
