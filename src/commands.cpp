@@ -152,14 +152,22 @@ void cmd_rm(const string& argument) {
         return;
     }
 
-    if (!filesystem::exists(argument)) {
+    error_code ec;
+    if (!filesystem::exists(argument, ec)) {
         cout << "Cat-Shell: пока ты думал, котик заметил, что такого файла и так не существует\n";
+        return;
+    }
+
+    if (filesystem::is_directory(argument, ec)) {
+        cout << "Cat-Shell: \"" << argument << "\" — это папка. Используй rmdir\n";
         return;
     }
 
     try {
         if (filesystem::remove(argument)) {
             cout << "Котик удалил файл " << argument << endl;
+        } else {
+            cout << "Cat-Shell: котик не смог удалить файл \"" << argument << "\"\n";
         }
     } catch (const filesystem::filesystem_error& e) {
         cout << "Котик обнаружил ошибку: " << e.what() << endl;
