@@ -86,7 +86,7 @@ void cmd_mkdir(const string& argument) {
         return;
     }
     try {
-        if (filesystem::create_directory(argument)) {
+        if (filesystem::create_directories(argument)) {
             cout << "Котик создал папку " << argument << endl;
         } else if (filesystem::is_directory(argument)) {
             cout << "Cat-Shell: твоя папка и так уже существует\n";
