@@ -1145,11 +1145,33 @@ bool execute_command(const string &input, const vector<string>& history) {
     return true;
 }
 
+static string display_path() {
+    string path = filesystem::current_path().string();
+    string home = get_home_dir().string();
+
+    if (!home.empty()) {
+        while (home.size() > 1 && (home.back() == '/' || home.back() == '\\')) {
+            home.pop_back();
+        }
+
+        if (path == home) {
+            return "~";
+        }
+
+        if (path.size() > home.size() && path.compare(0, home.size(), home) == 0) {
+            const char next = path[home.size()];
+            if (next == '/' || next == '\\') {
+                return "~" + path.substr(home.size());
+            }
+        }
+    }
+
+    return path;
+}
+
 // и так ясно)
 string get_prompt() {
-    string path = filesystem::current_path().string();
-
     return Color::pink + "🐱 Cat-Shell" + Color::reset + " "
-        + Color::gray + path + Color::reset
+        + Color::gray + display_path() + Color::reset
         + " " + Color::pink + "❯" + Color::reset + " ";
 }
