@@ -194,12 +194,19 @@ static filesystem::path get_home_dir() {
 void cmd_cd(const string& argument) {
     filesystem::path target;
 
-    if (argument.empty()) {
+    if (argument.empty() || argument == "~") {
         target = get_home_dir();
         if (target.empty()) {
             cout << "Cat-Shell: котик не смог найти домашнюю папку\n";
             return;
         }
+    } else if (argument.rfind("~/", 0) == 0 || argument.rfind("~\\", 0) == 0) {
+        filesystem::path home = get_home_dir();
+        if (home.empty()) {
+            cout << "Cat-Shell: котик не смог найти домашнюю папку\n";
+            return;
+        }
+        target = home / argument.substr(2);
     } else {
         target = argument;
     }
