@@ -400,8 +400,15 @@ void cmd_kitty(const string& argument) {
 void cmd_ls() {
     wait_dots("Котенок перебирает файлы");
     try {
+        vector<string> names;
         for (const auto &entry : filesystem::directory_iterator(filesystem::current_path())) {
-            cout << entry.path().filename().string() << "\n";
+            names.push_back(entry.path().filename().string());
+        }
+
+        sort(names.begin(), names.end());
+
+        for (const auto &name : names) {
+            cout << name << "\n";
         }
     } catch (const filesystem::filesystem_error &e) {
         cout << "Ошибка: " << e.what() << "\n";
