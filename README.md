@@ -61,6 +61,9 @@ mingw32-make
 - Press `Ctrl+C` to interrupt the current command without leaving the shell.
 - Use `history` to recall what you have already tried.
 - `echo` expands environment variables (`$HOME`, `$USER`) and `$$` to the shell PID; unknown variables expand to an empty string.
+- `echo -n text` prints the text without a trailing newline.
+- `touch` creates a file, or refreshes its modification time when it already exists.
+- Run `make test` to build and run the smoke test.
 
 ---
 
@@ -128,6 +131,8 @@ Cat-Shell/
 │   ├── commands.cpp
 │   ├── commands.h
 │   └── main.cpp
+├── tests/
+│   └── smoke_test.py
 └── style.css
 ```
 
