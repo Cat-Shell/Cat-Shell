@@ -683,7 +683,13 @@ void cmd_touch(const string& argument) {
     }
 
     if (filesystem::exists(argument)) {
-        cout << "Cat-Shell: файл \"" << argument << "\" уже существует, котик его не трогал\n";
+        error_code time_ec;
+        filesystem::last_write_time(argument, filesystem::file_time_type::clock::now(), time_ec);
+        if (time_ec) {
+            cout << "Cat-Shell: котик не смог обновить время файла \"" << argument << "\"\n";
+        } else {
+            cout << "Котик обновил время файла " << argument << endl;
+        }
         return;
     }
 
