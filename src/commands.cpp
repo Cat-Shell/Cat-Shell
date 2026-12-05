@@ -547,9 +547,24 @@ string expand_all_variables(string input) {
 
 // и так понятно, тута просто выводит то, что написал в аргумент пользователь
 void cmd_echo(const string& argument) {
+    bool trailing_newline = true;
+    string value = argument;
+
+    // поддерживаем классический флаг -n: не печатать перевод строки
+    if (value == "-n") {
+        value.clear();
+        trailing_newline = false;
+    } else if (value.rfind("-n ", 0) == 0) {
+        value.erase(0, 3);
+        trailing_newline = false;
+    }
+
     // Пропускаем весь аргумент через глобальный кошачий раскрыватель переменных
-    string ready_output = expand_all_variables(argument);
-    cout << ready_output << "\n";
+    string ready_output = expand_all_variables(value);
+    cout << ready_output;
+    if (trailing_newline) {
+        cout << "\n";
+    }
 }
 
 // выводит содержимое файла
