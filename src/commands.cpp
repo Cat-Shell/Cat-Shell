@@ -180,34 +180,18 @@ void cmd_rm(const string& argument) {
     }
 }
 
-// домашняя директория пользователя для `cd` без аргумента
-static filesystem::path get_home_dir() {
-#ifdef _WIN32
-    const char* userprofile = getenv("USERPROFILE");
-    if (userprofile && *userprofile) return userprofile;
-
-    const char* drive = getenv("HOMEDRIVE");
-    const char* path = getenv("HOMEPATH");
-    if (drive && path && *drive && *path) return string(drive) + string(path);
-#else
-    const char* home = getenv("HOME");
-    if (home && *home) return home;
-#endif
-    return {};
-}
-
 // указать путь и перейти; без аргумента — в домашнюю папку
 void cmd_cd(const string& argument) {
     filesystem::path target;
 
     if (argument.empty() || argument == "~") {
-        target = get_home_dir();
+        target = cat_home_dir();
         if (target.empty()) {
             cout << "Cat-Shell: котик не смог найти домашнюю папку\n";
             return;
         }
     } else if (argument.rfind("~/", 0) == 0 || argument.rfind("~\\", 0) == 0) {
-        filesystem::path home = get_home_dir();
+        filesystem::path home = cat_home_dir();
         if (home.empty()) {
             cout << "Cat-Shell: котик не смог найти домашнюю папку\n";
             return;
@@ -1174,7 +1158,7 @@ bool execute_command(const string &input, const vector<string>& history) {
 
 static string display_path() {
     string path = filesystem::current_path().string();
-    string home = get_home_dir().string();
+    string home = cat_home_dir().string();
 
     if (!home.empty()) {
         while (home.size() > 1 && (home.back() == '/' || home.back() == '\\')) {

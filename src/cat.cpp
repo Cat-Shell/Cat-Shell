@@ -71,32 +71,38 @@ void update_cat() {
 // винда:     %USERPROFILE%\.cat_shell\state
 // если домашнюю папку определить не удалось, используем запасной вариант
 // .cat_shell_save в текущей директории
-static std::filesystem::path get_cat_state_path() {
-    static const std::filesystem::path cached_path = [] {
-        std::filesystem::path home;
+std::filesystem::path cat_home_dir() {
+    std::filesystem::path home;
 
 #ifdef _WIN32
-        // на винде сначала пробуем USERPROFILE
-        // наскок помню это че то вроде C:\Users\Username
-        const char* userprofile = std::getenv("USERPROFILE");
-        if (userprofile && *userprofile) {
-            home = userprofile;
-        } else {
-            // запасной вариант для стариных и дерьмовых (вся винда говно) конфигураций windows:
-            const char* drive = std::getenv("HOMEDRIVE");
-            const char* path = std::getenv("HOMEPATH");
+    // на винде сначала пробуем USERPROFILE
+    // наскок помню это че то вроде C:\Users\Username
+    const char* userprofile = std::getenv("USERPROFILE");
+    if (userprofile && *userprofile) {
+        home = userprofile;
+    } else {
+        // запасной вариант для стариных и дерьмовых (вся винда говно) конфигураций windows:
+        const char* drive = std::getenv("HOMEDRIVE");
+        const char* path = std::getenv("HOMEPATH");
 
-            if (drive && path && *drive && *path) {
-                home = std::string(drive) + std::string(path);
-            }
+        if (drive && path && *drive && *path) {
+            home = std::string(drive) + std::string(path);
         }
+    }
 #else
-        // на линуксе и макос юзаем типичную переменную HOME
-        const char* home_env = std::getenv("HOME");
-        if (home_env && *home_env) {
-            home = home_env;
-        }
+    // на линуксе и макос юзаем типичную переменную HOME
+    const char* home_env = std::getenv("HOME");
+    if (home_env && *home_env) {
+        home = home_env;
+    }
 #endif
+
+    return home;
+}
+
+static std::filesystem::path get_cat_state_path() {
+    static const std::filesystem::path cached_path = [] {
+        std::filesystem::path home = cat_home_dir();
 
         // если домвшнюю директорию найти не удалось, то не падаем
         // юзаем локальный файл в текущей папке
