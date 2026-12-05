@@ -118,8 +118,14 @@ void cmd_rmdir(const string& argument) {
         return;
     }
 
-    if (!filesystem::exists(argument)) {
+    error_code ec;
+    if (!filesystem::exists(argument, ec)) {
         cout << "Cat-Shell: пока ты думал, котик заметил, что такой папки и так не существует\n";
+        return;
+    }
+
+    if (!filesystem::is_directory(argument, ec)) {
+        cout << "Cat-Shell: \"" << argument << "\" — не папка. Используй rm\n";
         return;
     }
 
